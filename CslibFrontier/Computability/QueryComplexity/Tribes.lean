@@ -61,7 +61,7 @@ open Cslib Cslib.BitString Cslib.QueryComplexity MvPolynomial
 /-! ### 1. Multilinear Extension Uniqueness and Exact Query-Complexity Degree -/
 
 private lemma eq_zero_of_degreeOf_lt_two_of_eval_bitVal_eq_zero {ι K : Type*} [Field K]
-    [Fintype ι] {p : MvPolynomial ι K} (hdeg : ∀ i : ι, p.degreeOf i ≤ 1)
+    [Finite ι] {p : MvPolynomial ι K} (hdeg : ∀ i : ι, p.degreeOf i ≤ 1)
     (heval : ∀ z : ι → Bool, p.eval (fun i ↦ bitVal K (z i)) = 0) :
     p = 0 := by
   classical

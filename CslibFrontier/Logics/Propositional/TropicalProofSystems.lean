@@ -480,16 +480,20 @@ theorem isTropRoot_bool01Axioms_iff {V : Type*} (x : Literal V → TropVal) :
         norm_num at this
       cases b <;> simp [bool01Eval, Literal.eval, ht, hf, hne]
   · rintro ⟨σ, rfl⟩ I ⟨v, hI⟩
-    rcases hI with rfl | rfl | rfl | rfl <;>
-      cases hσ : σ v <;>
-      simp [IsTropRoot, evalTrop_one, evalTrop_add, evalTrop_mul, evalTrop_C, evalTrop_X,
-        bool01Eval, Literal.eval, hσ]
+    rcases hI with rfl | rfl | rfl | rfl <;> cases hσ : σ v <;>
+      simp only [IsTropRoot, evalTrop_one, evalTrop_add, evalTrop_mul, evalTrop_C, evalTrop_X,
+        bool01Eval, Literal.eval, hσ, beq_iff_eq, Bool.true_eq_false, Bool.false_eq_true,
+        ↓reduceIte, mul_one, one_mul]
     · rw [← MinTropical.untrop_le_iff, MinTropical.untrop_add]
       exact le_min le_rfl (WithTop.coe_le_coe.2 (by norm_num))
     · rw [← MinTropical.untrop_le_iff, MinTropical.untrop_add]
       exact le_min (WithTop.coe_le_coe.2 (by norm_num)) le_rfl
     · rw [← MinTropical.untrop_le_iff, MinTropical.untrop_add]; exact min_le_left _ _
     · rw [← MinTropical.untrop_le_iff, MinTropical.untrop_add]; exact min_le_right _ _
+    · exact le_rfl
+    · exact le_rfl
+    · exact le_rfl
+    · exact le_rfl
 
 /-- Semantic faithfulness of `cnfToI` on Boolean valuations: `bool01Eval σ` satisfies every
 inequality in `cnfToI φ` iff `φ.eval σ = true`. -/

@@ -1167,7 +1167,9 @@ private theorem treePartition_induce_aux {I : Type*} [Fintype V] [Finite I]
     let B₀ : Finset V := A ∪ (U ∩ Z)
     let B_r : Finset V := if B₀.Nonempty then B₀ else {hUne.choose}
     have hBr_ne : B_r.Nonempty := by
-      dsimp only [B_r]; split_ifs with h; exact h; exact Finset.singleton_nonempty _
+      dsimp only [B_r]; split_ifs with h
+      · exact h
+      · exact Finset.singleton_nonempty _
     have hBr_sub : B_r ⊆ U := by
       dsimp only [B_r]; split_ifs with h
       · exact Finset.union_subset hAU Finset.inter_subset_left

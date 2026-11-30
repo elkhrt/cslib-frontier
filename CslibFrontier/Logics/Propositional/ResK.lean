@@ -548,7 +548,8 @@ theorem ResKRefutation.of_subst [DecidableEq W] {k : ℕ} {φ : CNF V} {π : Lis
           by_cases hsat : Clause.isSatSubst τ c = false
           · have heq := DNF.substOpt_toDNF_eq hsat
             rw [hDopt] at heq; cases heq
-            by_cases hnt : (Clause.applySubst τ c).all fun l => decide (l.negate ∉ Clause.applySubst τ c)
+            by_cases hnt : (Clause.applySubst τ c).all fun l =>
+              decide (l.negate ∉ Clause.applySubst τ c)
             · apply hadd1
               refine .input ?_ hk
               simp only [CNF.substNonTaut, List.mem_filter, List.mem_map, Bool.not_eq_true']

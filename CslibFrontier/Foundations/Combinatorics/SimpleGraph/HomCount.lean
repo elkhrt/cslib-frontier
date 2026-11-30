@@ -299,10 +299,11 @@ private def quotientGraph (F : SimpleGraph V) (s : Setoid V) (hs : IsIndepSetoid
   symm := ⟨fun _ _ ⟨a, b, ha, hb, hab⟩ ↦ ⟨b, a, hb, ha, hab.symm⟩⟩
   loopless := ⟨fun _ ⟨_, _, ha, hb, hab⟩ ↦ hs (Quotient.exact (ha.trans hb.symm)) hab⟩
 
-private lemma nonempty_iso_of_copy_both [Fintype V] [Fintype W]
+private lemma nonempty_iso_of_copy_both [Finite V] [Finite W]
     {G : SimpleGraph V} {H : SimpleGraph W} (f : G.Copy H) (g : H.Copy G) :
     Nonempty (G ≃g H) := by
   classical
+  cases nonempty_fintype V; cases nonempty_fintype W
   have hcard : Fintype.card V = Fintype.card W :=
     le_antisymm (Fintype.card_le_of_injective f f.injective)
       (Fintype.card_le_of_injective g g.injective)
@@ -504,12 +505,13 @@ private lemma surjHomCount_congr {V₁ V₂ W₁ W₂ : Type*} {G₁ : SimpleGra
       left_inv := fun ⟨f, _⟩ ↦ by apply Subtype.ext; ext v; simp
       right_inv := fun ⟨g, _⟩ ↦ by apply Subtype.ext; ext v; simp }
 
-private lemma homCount_eq_sum_surjHomCount_induce [Fintype V] [Fintype W] [Nonempty V]
+private lemma homCount_eq_sum_surjHomCount_induce [Finite V] [Fintype W] [Nonempty V]
     (G : SimpleGraph V) (F : SimpleGraph W) :
     homCount G F =
       ∑ S ∈ (Finset.univ : Finset W).powerset.filter Finset.Nonempty,
         surjHomCount G (F.induce (S : Set W)) := by
   classical
+  cases nonempty_fintype V
   have := finite_hom G F
   refine natCard_eq_sum_fiber ((Finset.univ : Finset W).powerset.filter Finset.Nonempty)
     (fun f : G →g F ↦ Finset.univ.image f)

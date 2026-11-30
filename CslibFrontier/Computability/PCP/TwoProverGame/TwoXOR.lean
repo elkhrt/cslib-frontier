@@ -142,9 +142,10 @@ private theorem posSemidef_gram {ι H : Type*} [Finite ι]
       ring
     linarith
 
-private theorem exists_unitVec_gram_eq {V : Type*} [Fintype V] [DecidableEq V] {X : Matrix V V ℝ}
+private theorem exists_unitVec_gram_eq {V : Type*} [Fintype V] {X : Matrix V V ℝ}
     (hX : X.PosSemidef) (hdiag : ∀ v, X v v = 1) :
     ∃ x : V → EuclideanSpace ℝ V, (∀ v, ‖x v‖ = 1) ∧ ∀ u v, ⟪x u, x v⟫ = X u v := by
+  classical
   let S : Matrix V V ℝ := CFC.sqrt X
   have hSh : S.IsHermitian := (Matrix.nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg X)).1
   have hSsq : S * S = X :=

@@ -44,12 +44,13 @@ namespace CslibFrontier.BooleanAnalysis
 
 open Cslib Cslib.BitString
 
-private lemma exists_neg_pair_reps {G : Type*} [AddCommGroup G] [DecidableEq G]
+private lemma exists_neg_pair_reps {G : Type*} [AddCommGroup G]
     (S : Finset G) :
     ∃ (D : ℕ) (g : Fin D → G),
       S.card ≤ 2 * D ∧
       (∀ r : Fin D, g r ∈ S) ∧
       (∀ r₁ r₂ : Fin D, r₁ ≠ r₂ → g r₁ ≠ g r₂ ∧ g r₁ ≠ -g r₂) := by
+  classical
   let pairFn (x : G) : Finset G := ({x, -x} : Finset G)
   let pairs : Finset (Finset G) := S.image pairFn
   have hcov : S ⊆ pairs.biUnion id := fun x hx ↦
